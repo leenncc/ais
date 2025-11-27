@@ -9,6 +9,7 @@ import { ActivityLog } from './components/ActivityLog';
 import { DataManagement } from './components/DataManagement';
 import { StorageService } from './services/storageService';
 import { User, Role } from './types';
+import { Sprout } from 'lucide-react';
 
 // Login Component (Inline for simplicity within file limit)
 const LoginScreen = ({ onLogin }: { onLogin: (email: string) => void }) => {
@@ -79,7 +80,15 @@ export default function App() {
     setActiveTab('dashboard');
   };
 
-  if (loading) return <div className="h-screen flex items-center justify-center">Loading...</div>;
+  if (loading) {
+    return (
+      <div className="h-screen w-full bg-soil-900 flex flex-col items-center justify-center text-white">
+        <Sprout size={48} className="animate-bounce text-primary-500 mb-4" />
+        <h2 className="text-xl font-bold">MyceliumNexus</h2>
+        <p className="text-gray-400 text-sm mt-2">Initializing Environment...</p>
+      </div>
+    );
+  }
 
   if (!user) {
     return <LoginScreen onLogin={handleLogin} />;
